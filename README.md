@@ -10,7 +10,7 @@ shadcn component.
 
 ![The swiftcn showcase in light mode](docs/showcase-light.png)
 
-**Showcase:** https://fabian-kleine.github.io/swiftcn
+**Showcase:** https://swiftcn.vercel.app
 
 ## Install
 
@@ -19,7 +19,7 @@ You need a React project with shadcn/ui and Tailwind CSS 4 (`npx shadcn@latest i
 1. Add the registry to your `components.json`:
 
    ```bash
-   npx shadcn@latest registry add @swiftcn=https://fabian-kleine.github.io/swiftcn/r/{name}.json
+   npx shadcn@latest registry add @swiftcn=https://swiftcn.vercel.app/r/{name}.json
    ```
 
 2. Add the theme, then the components you want. Each component brings the theme, `cn` and any other
@@ -104,8 +104,9 @@ pnpm build        # the registry plus the static site in out/
 - The theme has one source, `registry/swiftcn/theme/tokens.mjs`. `pnpm theme` writes it to
   `app/swiftcn.css` (used by the showcase) and to the `theme` item in `registry.json`.
 - The list of items, with their dependencies, is `scripts/registry-items.mjs`.
-- Pushing to `main` publishes the registry and the showcase to GitHub Pages
-  (`.github/workflows/pages.yml`). Turn it on once in Settings > Pages > Source: GitHub Actions.
+- Vercel deploys the registry and the showcase (`pnpm build`, output `out/`) on every push to
+  `main`. CI (`.github/workflows/ci.yml`) runs lint, typecheck and the build on pushes and pull
+  requests.
 
 ## License
 

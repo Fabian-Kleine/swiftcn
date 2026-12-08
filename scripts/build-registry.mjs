@@ -14,7 +14,7 @@ const oldTheme = previous.items.find((item) => item.name === "theme")
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "swiftcn",
-  homepage: "https://fabian-kleine.github.io/swiftcn",
+  homepage: "https://swiftcn.vercel.app",
   items: items.map((item) =>
     item.name === "theme" && oldTheme ? { ...item, cssVars: oldTheme.cssVars, css: oldTheme.css } : item,
   ),
