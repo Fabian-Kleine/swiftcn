@@ -5,3 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 @source "../registry";
+
+/* The showcase backdrop's rings: the lit rim is the accent turned --arc-shift degrees around
+   the hue wheel (a plain number, set per accent in showcase.tsx), the far side a deep accent. */
+.backdrop-arcs {
+  --arc-warm: color-mix(in oklch, var(--tint) 30%, var(--system-pink));
+  --arc-cool: color-mix(in oklch, var(--tint) 75%, black);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .backdrop-arcs {
+    --arc-warm: oklch(from var(--tint) l c calc(h + var(--arc-shift, 60)));
+  }
+}

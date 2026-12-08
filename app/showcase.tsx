@@ -108,14 +108,16 @@ import { SearchField, TextArea, TextField } from "@/registry/swiftcn/ui/text-fie
 import { Toggle } from "@/registry/swiftcn/ui/toggle"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/swiftcn/ui/tooltip"
 
+// `glow` turns the accent this many degrees around the hue wheel for the lit rim of the
+// backdrop's rings: blue glows magenta, orange red, green teal.
 const ACCENTS = [
-  { name: "Blue", light: "#007aff", dark: "#0a84ff" },
-  { name: "Purple", light: "#af52de", dark: "#bf5af2" },
-  { name: "Pink", light: "#ff2d55", dark: "#ff375f" },
-  { name: "Red", light: "#ff3b30", dark: "#ff453a" },
-  { name: "Orange", light: "#ff9500", dark: "#ff9f0a" },
-  { name: "Green", light: "#28cd41", dark: "#32d74b" },
-  { name: "Graphite", light: "#8e8e93", dark: "#98989d" },
+  { name: "Blue", light: "#007aff", dark: "#0a84ff", glow: 60 },
+  { name: "Purple", light: "#af52de", dark: "#bf5af2", glow: 50 },
+  { name: "Pink", light: "#ff2d55", dark: "#ff375f", glow: -40 },
+  { name: "Red", light: "#ff3b30", dark: "#ff453a", glow: 35 },
+  { name: "Orange", light: "#ff9500", dark: "#ff9f0a", glow: -35 },
+  { name: "Green", light: "#28cd41", dark: "#32d74b", glow: 50 },
+  { name: "Graphite", light: "#8e8e93", dark: "#98989d", glow: 0 },
 ]
 
 const SECTIONS = [
@@ -168,6 +170,7 @@ export function Showcase() {
     // GlassyUI's components in the comparison read their own theme attribute.
     document.documentElement.setAttribute("data-lg-theme", dark ? "dark" : "light")
     document.documentElement.style.setProperty("--tint", dark ? accent.dark : accent.light)
+    document.documentElement.style.setProperty("--arc-shift", String(accent.glow))
   }, [dark, accent])
 
   return (
@@ -283,16 +286,72 @@ function prefersDark() {
   return asked ? asked === "dark" : window.matchMedia(darkQuery).matches
 }
 
+// Overlapping rings of light in the top-right corner, lit along their lower-left rims.
+// They sit far enough right that their lit underside shows beside the showcase window.
+const RINGS = [
+  { cx: 1500, cy: 250, r: 450 },
+  { cx: 1490, cy: 150, r: 420 },
+  { cx: 1565, cy: 140, r: 380 },
+]
+
 function Backdrop() {
+  // The rims run from the accent's glow colour (--arc-warm, in globals.css), through the
+  // accent, to a deep accent.
   return (
-    <div
-      aria-hidden
-      className="absolute inset-0 -z-10"
-      style={{
-        background:
-          "radial-gradient(60% 70% at 15% 20%, color-mix(in srgb, var(--tint) 55%, transparent), transparent 70%), radial-gradient(50% 60% at 85% 15%, color-mix(in srgb, var(--system-orange) 45%, transparent), transparent 70%), radial-gradient(60% 70% at 70% 90%, color-mix(in srgb, var(--system-teal) 45%, transparent), transparent 70%), var(--window)",
-      }}
-    />
+    <div aria-hidden className="backdrop-arcs absolute inset-0 -z-10 bg-[#f2f2f7] dark:bg-black">
+      <svg className="size-full" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMin slice">
+        <defs>
+          <linearGradient id="backdrop-hue" gradientUnits="userSpaceOnUse" x1="1250" y1="760" x2="1600" y2="150">
+            <stop offset="0" style={{ stopColor: "var(--arc-warm)" }} />
+            <stop offset="0.3" style={{ stopColor: "var(--arc-warm)" }} />
+            <stop offset="0.65" style={{ stopColor: "var(--tint)" }} />
+            <stop offset="1" style={{ stopColor: "var(--arc-cool)" }} />
+          </linearGradient>
+          {/* Dark inside, brightening to a thin rim, then nothing. */}
+          <radialGradient id="backdrop-rim">
+            <stop offset="0" stopColor="white" stopOpacity="0" />
+            <stop offset="0.72" stopColor="white" stopOpacity="0.05" />
+            <stop offset="0.93" stopColor="white" stopOpacity="0.3" />
+            <stop offset="0.992" stopColor="white" stopOpacity="1" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          {/* Light falls on the lower-left; the rings fade toward the top right. */}
+          <linearGradient id="backdrop-light" gradientUnits="userSpaceOnUse" x1="1250" y1="750" x2="1600" y2="0">
+            <stop offset="0" stopColor="white" stopOpacity="1" />
+            <stop offset="0.35" stopColor="white" stopOpacity="0.8" />
+            <stop offset="0.7" stopColor="white" stopOpacity="0.3" />
+            <stop offset="1" stopColor="white" stopOpacity="0.06" />
+          </linearGradient>
+          <mask id="backdrop-light-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+            <rect width="1600" height="900" fill="url(#backdrop-light)" />
+          </mask>
+          {RINGS.map((ring, index) => (
+            <mask key={index} id={`backdrop-ring-${index}`} maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+              <circle cx={ring.cx} cy={ring.cy} r={ring.r} fill="url(#backdrop-rim)" />
+            </mask>
+          ))}
+          <filter id="backdrop-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="22" />
+          </filter>
+        </defs>
+        <g mask="url(#backdrop-light-mask)">
+          {/* The halo the outer ring throws onto the dark around it. */}
+          <circle
+            cx={RINGS[0].cx}
+            cy={RINGS[0].cy}
+            r={RINGS[0].r}
+            fill="none"
+            stroke="url(#backdrop-hue)"
+            strokeWidth="14"
+            filter="url(#backdrop-glow)"
+            opacity="0.7"
+          />
+          {RINGS.map((_, index) => (
+            <rect key={index} width="1600" height="900" fill="url(#backdrop-hue)" mask={`url(#backdrop-ring-${index})`} />
+          ))}
+        </g>
+      </svg>
+    </div>
   )
 }
 
