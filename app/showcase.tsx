@@ -120,7 +120,7 @@ const SECTIONS = [
   { id: "install", title: "Install", icon: <PlusIcon weight="bold" /> },
 ]
 
-const REGISTRY_URL = "https://fabian-kleine.github.io/swiftcn/r/{name}.json"
+const REGISTRY_URL = "https://swiftcn.vercel.app/r/{name}.json"
 
 export function Showcase() {
   // Follows the system appearance (or ?appearance=dark) until someone picks one.

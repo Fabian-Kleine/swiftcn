@@ -7,7 +7,7 @@
     "theme": "node scripts/build-theme.mjs",
     "registry": "node scripts/build-registry.mjs && node scripts/build-theme.mjs && shadcn build",
     "build": "pnpm registry && next build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint"
   },
   "dependencies": {
