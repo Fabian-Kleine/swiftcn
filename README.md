@@ -71,6 +71,56 @@ Support items, installed automatically: `theme` (colours, text styles, glass and
 utilities, focus ring, native cursor rules), `cn` (shadcn's `cn` that knows the SwiftUI text
 styles), `icons` (the few glyphs the controls draw) and `keys` (shortcut labels).
 
+## More Liquid Glass: GlassyUI
+
+swiftcn keeps its glass cheap: a `backdrop-filter` blur with a tint and an edge highlight, so a window
+full of controls stays smooth. When you want glass that really bends what is behind it, and can
+afford the cost, [GlassyUI](https://glassyui.com) has heavier Liquid Glass versions of many of the
+same controls (refracting rims in Chromium, WebGL2 scenes). They are also a shadcn registry:
+
+```bash
+npx shadcn@latest add @glassyui/glass-button
+```
+
+| swiftcn item | GlassyUI replacement | Differences |
+| --- | --- | --- |
+| `button` | [`glass-button`](https://glassyui.com/components/glass-button) | Optional refracting rim lens (Chromium only) |
+| `glass` | [`glass-surface`](https://glassyui.com/components/glass-surface), [`glass-panel`](https://glassyui.com/components/glass-panel) | Panel, card and pill shapes |
+| `glass-tabs` | [`glass-segmented-control`](https://glassyui.com/components/glass-segmented-control), [`glass-tabs`](https://glassyui.com/components/glass-tabs) | The selection can be dragged |
+| `text-field` | [`glass-input`](https://glassyui.com/components/glass-input), [`glass-textarea`](https://glassyui.com/components/glass-textarea) | Recessed fields; no search field |
+| `toggle` | [`glass-switch`](https://glassyui.com/components/glass-switch) | Two sizes instead of three |
+| `checkbox` | [`glass-checkbox`](https://glassyui.com/components/glass-checkbox) | |
+| `radio-group` | [`glass-radio-group`](https://glassyui.com/components/glass-radio-group) | |
+| `menu` | [`glass-menu`](https://glassyui.com/components/glass-menu) | |
+| `popup-button` | [`glass-select`](https://glassyui.com/components/glass-select) | The list opens below the button, not over it |
+| `popover` | [`glass-popover`](https://glassyui.com/components/glass-popover) | |
+| `sheet` | [`glass-sheet`](https://glassyui.com/components/glass-sheet) | Slides in from a screen edge instead of dropping from the top |
+| `alert` | [`glass-dialog`](https://glassyui.com/components/glass-dialog) | A general modal; GlassyUI's own `glass-alert` is an inline banner |
+| `tooltip` | [`glass-tooltip`](https://glassyui.com/components/glass-tooltip) | No 700 ms help-tag delay |
+| `kbd` | [`glass-kbd`](https://glassyui.com/components/glass-kbd) | No per-platform shortcut labels |
+| `slider` | [`glass-slider`](https://glassyui.com/components/glass-slider) | Also does ranges |
+| `progress` | [`glass-progress`](https://glassyui.com/components/glass-progress), [`glass-spinner`](https://glassyui.com/components/glass-spinner) | |
+| `chip` | [`glass-badge`](https://glassyui.com/components/glass-badge) | |
+
+`context-menu`, `separator`, `source-list`, `content-unavailable` and `form-section` have no
+GlassyUI counterpart. GlassyUI adds pieces swiftcn doesn't have, such as
+[`glass-command`](https://glassyui.com/components/glass-command),
+[`glass-toast`](https://glassyui.com/components/glass-toast),
+[`glass-dock`](https://glassyui.com/components/glass-dock),
+[`glass-accordion`](https://glassyui.com/components/glass-accordion),
+[`glass-lens`](https://glassyui.com/components/glass-lens) and
+[`glass-scene`](https://glassyui.com/components/glass-scene).
+
+Before you swap a component, keep in mind:
+
+- **Performance.** Refraction and the WebGL2 effects cost far more than swiftcn's blur. Use them for
+  a few hero controls, not every row of a list.
+- **Primitives.** GlassyUI is built on Radix UI, swiftcn on Base UI. Props differ (`asChild` against
+  `render`), so check each call site.
+- **Theming.** GlassyUI installs to `components/glassyui`, reads its own theme (`data-lg-theme` on the
+  root, or `GlassProvider`) and doesn't use swiftcn's `--tint` or macOS control metrics. Mixed
+  side by side, the two won't match exactly.
+
 ## The theme
 
 - **Colours.** macOS semantic colours for light and dark (`label`, `secondary-label`, `separator`,

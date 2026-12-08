@@ -5,6 +5,7 @@ import {
   ArchiveIcon,
   BellIcon,
   CalendarBlankIcon,
+  ColumnsIcon,
   CopyIcon,
   DotsThreeIcon,
   FolderIcon,
@@ -15,6 +16,7 @@ import {
   PencilSimpleIcon,
   PlusIcon,
   ShareIcon,
+  SparkleIcon,
   SlidersIcon,
   SquaresFourIcon,
   StarIcon,
@@ -23,6 +25,13 @@ import {
   TrayIcon,
   WarningIcon,
 } from "@phosphor-icons/react"
+
+import { GlassButton } from "@/vendor/glassyui/glass-button"
+import { GlassCheckbox } from "@/vendor/glassyui/glass-checkbox"
+import { GlassProgress } from "@/vendor/glassyui/glass-progress"
+import { GlassSegmentedControl, GlassSegmentedControlItem } from "@/vendor/glassyui/glass-segmented-control"
+import { GlassSlider } from "@/vendor/glassyui/glass-slider"
+import { GlassSwitch } from "@/vendor/glassyui/glass-switch"
 
 import { cn } from "@/registry/swiftcn/lib/cn"
 import {
@@ -117,10 +126,33 @@ const SECTIONS = [
   { id: "settings", title: "Grouped form", icon: <GearIcon weight="fill" /> },
   { id: "content", title: "Chips and progress", icon: <TagIcon weight="fill" /> },
   { id: "empty", title: "Empty state", icon: <FolderIcon weight="fill" /> },
+  { id: "glassyui", title: "More glass", icon: <SparkleIcon weight="fill" /> },
+  { id: "compare", title: "Side by side", icon: <ColumnsIcon weight="fill" /> },
   { id: "install", title: "Install", icon: <PlusIcon weight="bold" /> },
 ]
 
 const REGISTRY_URL = "https://swiftcn.vercel.app/r/{name}.json"
+
+// swiftcn items with a heavier Liquid Glass version on GlassyUI (glassyui.com).
+const GLASSYUI_REPLACEMENTS = [
+  { item: "button", glassy: ["glass-button"] },
+  { item: "glass", glassy: ["glass-surface", "glass-panel"] },
+  { item: "glass-tabs", glassy: ["glass-segmented-control", "glass-tabs"] },
+  { item: "text-field", glassy: ["glass-input", "glass-textarea"] },
+  { item: "toggle", glassy: ["glass-switch"] },
+  { item: "checkbox", glassy: ["glass-checkbox"] },
+  { item: "radio-group", glassy: ["glass-radio-group"] },
+  { item: "menu", glassy: ["glass-menu"] },
+  { item: "popup-button", glassy: ["glass-select"] },
+  { item: "popover", glassy: ["glass-popover"] },
+  { item: "sheet", glassy: ["glass-sheet"] },
+  { item: "alert", glassy: ["glass-dialog"] },
+  { item: "tooltip", glassy: ["glass-tooltip"] },
+  { item: "kbd", glassy: ["glass-kbd"] },
+  { item: "slider", glassy: ["glass-slider"] },
+  { item: "progress", glassy: ["glass-progress", "glass-spinner"] },
+  { item: "chip", glassy: ["glass-badge"] },
+]
 
 export function Showcase() {
   // Follows the system appearance (or ?appearance=dark) until someone picks one.
@@ -133,6 +165,8 @@ export function Showcase() {
 
   React.useEffect(() => {
     document.documentElement.classList.toggle("dark", dark)
+    // GlassyUI's components in the comparison read their own theme attribute.
+    document.documentElement.setAttribute("data-lg-theme", dark ? "dark" : "light")
     document.documentElement.style.setProperty("--tint", dark ? accent.dark : accent.light)
   }, [dark, accent])
 
@@ -224,6 +258,8 @@ export function Showcase() {
                 <SettingsSection />
                 <ContentSection />
                 <EmptySection />
+                <GlassyUISection />
+                <CompareSection />
                 <InstallSection />
               </div>
             </div>
@@ -733,6 +769,170 @@ function EmptySection() {
         />
       </Glass>
     </Section>
+  )
+}
+
+function GlassyUISection() {
+  return (
+    <Section
+      id="glassyui"
+      title="More Liquid Glass"
+      description="swiftcn's glass is a light backdrop blur. For glass that refracts what is behind it, GlassyUI has heavier versions of these items, at a higher rendering cost."
+    >
+      <FormSection
+        title="Replacements on GlassyUI"
+        footer="GlassyUI is built on Radix UI and has its own theme, so props and colours differ from swiftcn."
+      >
+        {GLASSYUI_REPLACEMENTS.map(({ item, glassy }) => (
+          <FormRow key={item} label={<span className="font-mono text-callout">{item}</span>}>
+            <span className="flex flex-wrap justify-end gap-x-3 text-callout">
+              {glassy.map((name) => (
+                <a
+                  key={name}
+                  href={`https://glassyui.com/components/${name}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-tint hover:underline"
+                >
+                  {name}
+                </a>
+              ))}
+            </span>
+          </FormRow>
+        ))}
+      </FormSection>
+      <Code>{`npx shadcn@latest add @glassyui/glass-button`}</Code>
+    </Section>
+  )
+}
+
+function CompareSection() {
+  return (
+    <Section
+      id="compare"
+      title="Side by side"
+      description="swiftcn on the left, GlassyUI on the right, over the same stripes so you can see blur against refraction. Both follow the accent and appearance above."
+    >
+      {/* GlassyUI takes its accent from --lg-accent: point it at swiftcn's tint so only the glass differs. */}
+      <div className="flex flex-col gap-5" style={{ "--lg-accent": "var(--tint)" } as React.CSSProperties}>
+        <div className="chrome hidden grid-cols-2 gap-3 text-headline sm:grid">
+          <span>swiftcn</span>
+          <span>GlassyUI</span>
+        </div>
+        <Comparison
+          name="Button"
+          swiftcn={
+            <>
+              <Button>Glass</Button>
+              <Button variant="prominent">Prominent</Button>
+            </>
+          }
+          glassy={
+            <>
+              <GlassButton variant="soft">Soft</GlassButton>
+              <GlassButton variant="prominent">Prominent</GlassButton>
+            </>
+          }
+        />
+        <Comparison
+          name="Slider"
+          swiftcn={<Slider defaultValue={40} className="w-full" />}
+          glassy={<GlassSlider defaultValue={[40]} aria-label="Volume" className="w-full" />}
+        />
+        <Comparison
+          name="Switch"
+          swiftcn={
+            <>
+              <Toggle defaultChecked aria-label="On" />
+              <Toggle aria-label="Off" />
+            </>
+          }
+          glassy={
+            <>
+              <GlassSwitch defaultChecked aria-label="On" />
+              <GlassSwitch aria-label="Off" />
+            </>
+          }
+        />
+        <Comparison
+          name="Segmented control"
+          swiftcn={
+            <GlassTabs defaultValue="day">
+              <GlassTabsList aria-label="Range">
+                <GlassTabsTrigger value="day">Day</GlassTabsTrigger>
+                <GlassTabsTrigger value="week">Week</GlassTabsTrigger>
+                <GlassTabsTrigger value="month">Month</GlassTabsTrigger>
+              </GlassTabsList>
+            </GlassTabs>
+          }
+          glassy={
+            <GlassSegmentedControl defaultValue="day" aria-label="Range">
+              <GlassSegmentedControlItem value="day">Day</GlassSegmentedControlItem>
+              <GlassSegmentedControlItem value="week">Week</GlassSegmentedControlItem>
+              <GlassSegmentedControlItem value="month">Month</GlassSegmentedControlItem>
+            </GlassSegmentedControl>
+          }
+        />
+        <Comparison
+          name="Checkbox"
+          swiftcn={
+            <label className="flex items-center gap-2 text-body">
+              <Checkbox defaultChecked /> Hide completed
+            </label>
+          }
+          glassy={<GlassCheckbox defaultChecked label="Hide completed" />}
+        />
+        <Comparison
+          name="Progress"
+          swiftcn={
+            <div className="flex w-full flex-col gap-3">
+              <ProgressBar value={64} />
+              <ProgressBar value={null} />
+            </div>
+          }
+          glassy={
+            <div className="flex w-full flex-col gap-3">
+              <GlassProgress value={64} aria-label="Copying" />
+              <GlassProgress value={null} aria-label="Preparing" />
+            </div>
+          }
+        />
+      </div>
+    </Section>
+  )
+}
+
+function Comparison({ name, swiftcn, glassy }: { name: string; swiftcn: React.ReactNode; glassy: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <h3 className="chrome text-callout font-semibold text-secondary-label">{name}</h3>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <CompareStage label="swiftcn">{swiftcn}</CompareStage>
+        <CompareStage label="GlassyUI">{glassy}</CompareStage>
+      </div>
+    </div>
+  )
+}
+
+// A busy backdrop: a plain gradient hides the difference between a blur and a lens.
+function CompareStage({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="relative">
+      <span className="chrome absolute top-1.5 left-2.5 z-10 text-footnote text-secondary-label sm:hidden">
+        {label}
+      </span>
+      <Stage className="min-h-24 justify-center">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-50"
+          style={{
+            background:
+              "repeating-linear-gradient(135deg, color-mix(in srgb, var(--tint) 45%, transparent) 0 6px, transparent 6px 18px), repeating-linear-gradient(45deg, color-mix(in srgb, var(--system-orange) 35%, transparent) 0 4px, transparent 4px 22px)",
+          }}
+        />
+        <div className="relative flex w-full flex-wrap items-center justify-center gap-3">{children}</div>
+      </Stage>
+    </div>
   )
 }
 
