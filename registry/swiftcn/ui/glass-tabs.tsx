@@ -6,8 +6,8 @@ import { cn } from "@/registry/swiftcn/lib/cn"
 
 /**
  * Choices on a glass capsule, the chosen one on an accent thumb that slides between
- * them, like OpenBoard's `GlassTabs` (Details and History in the task panel). Use the
- * list alone as a segmented control, or add `GlassTabsPanel`s for tabbed content.
+ * them, like a segmented `Picker` on glass. Use the list alone as a segmented control,
+ * or add `GlassTabsPanel`s for tabbed content.
  */
 function GlassTabs({ className, ...props }: Omit<TabsPrimitive.Root.Props, "className"> & { className?: string }) {
   return <TabsPrimitive.Root data-slot="glass-tabs" className={cn("flex flex-col gap-3", className)} {...props} />

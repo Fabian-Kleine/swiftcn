@@ -4,7 +4,7 @@ import { cn } from "@/registry/swiftcn/lib/cn"
 
 /**
  * A small bordered pill for properties on cards: a label, a date, a priority. 20 px tall,
- * 11 px medium text, as in OpenBoard's `Chip`. Give `dot` a colour for a label chip.
+ * 11 px medium text. Give `dot` a colour for a tag chip.
  */
 function Chip({
   className,
