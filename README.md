@@ -46,7 +46,7 @@ variable: set it to change the accent colour app-wide, for example to the user's
 | --- | --- | --- |
 | `button` | Glass, prominent, bordered, destructive and plain buttons; mini, small, regular and large; capsule, rounded or circle | `Button` with `.glass`, `.borderedProminent`, `.bordered`, `.plain`, `controlSize` |
 | `glass` | A Liquid Glass, menu-material or solid surface | `.glassEffect(in:)` |
-| `glass-tabs` | Choices on a glass capsule with a sliding accent thumb | Segmented `Picker`, OpenBoard's `GlassTabs` |
+| `glass-tabs` | Choices on a glass capsule with a sliding accent thumb | Segmented `Picker` on glass |
 | `text-field` | Bezel and plain text fields, a search field, a text area | `TextField`, `.searchable`, `TextEditor` |
 | `toggle` | The switch, in three sizes | `Toggle` with `.switch` |
 | `checkbox` | Checkbox with an indeterminate state | `Toggle` with `.checkbox` |

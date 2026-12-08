@@ -9,8 +9,7 @@ import {
   DotsThreeIcon,
   FolderIcon,
   GearIcon,
-  HouseIcon,
-  KanbanIcon,
+  FileTextIcon,
   ListBulletsIcon,
   PaintBrushIcon,
   PencilSimpleIcon,
@@ -166,12 +165,12 @@ export function Showcase() {
                   </SourceListItem>
                 ))}
               </SourceListSection>
-              <SourceListSection title="Projects">
-                <SourceListItem icon={<KanbanIcon weight="fill" />} badge={12}>
-                  OpenBoard
+              <SourceListSection title="Library">
+                <SourceListItem icon={<TrayIcon weight="fill" />} badge={12}>
+                  Inbox
                 </SourceListItem>
-                <SourceListItem icon={<HouseIcon weight="fill" />} badge={3}>
-                  Home
+                <SourceListItem icon={<FileTextIcon weight="fill" />} badge={3}>
+                  Documents
                 </SourceListItem>
                 <SourceListItem icon={<StarIcon weight="fill" />}>Favourites</SourceListItem>
               </SourceListSection>
@@ -356,7 +355,7 @@ function ButtonsSection() {
           <TooltipTrigger render={<Button shape="circle" size="small" aria-label="Add" />}>
             <PlusIcon weight="bold" />
           </TooltipTrigger>
-          <TooltipContent>New Work Item</TooltipContent>
+          <TooltipContent>New Document</TooltipContent>
         </Tooltip>
         <Button shape="circle" aria-label="Share">
           <ShareIcon />
@@ -375,10 +374,10 @@ function ButtonsSection() {
             <GlassTabsTrigger value="history">History</GlassTabsTrigger>
           </GlassTabsList>
           <GlassTabsPanel value="details" className="text-callout text-secondary-label">
-            Glass tabs: the accent thumb slides between choices, as in OpenBoard&apos;s task panel.
+            Glass tabs: the accent thumb slides between choices.
           </GlassTabsPanel>
           <GlassTabsPanel value="history" className="text-callout text-secondary-label">
-            Every change, one entry per change.
+            Earlier versions, newest first.
           </GlassTabsPanel>
         </GlassTabs>
       </Stage>
@@ -386,10 +385,10 @@ function ButtonsSection() {
   )
 }
 
-const FRUITS = [
-  { label: "Kanban", value: "kanban" },
+const VIEWS = [
+  { label: "Icons", value: "icons" },
   { label: "List", value: "list" },
-  { label: "Timeline", value: "timeline" },
+  { label: "Gallery", value: "gallery" },
 ]
 
 function ControlsSection() {
@@ -403,7 +402,7 @@ function ControlsSection() {
       <Stage className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-3">
           <label className="flex items-center gap-2">
-            <Toggle defaultChecked /> Show card IDs
+            <Toggle defaultChecked /> Show file extensions
           </label>
           <label className="flex items-center gap-2">
             <Toggle size="small" /> Small toggle
@@ -412,10 +411,10 @@ function ControlsSection() {
             <Toggle size="mini" defaultChecked /> Mini toggle
           </label>
           <label className="flex items-center gap-2">
-            <Checkbox defaultChecked /> Hide done items
+            <Checkbox defaultChecked /> Hide completed
           </label>
           <label className="flex items-center gap-2">
-            <Checkbox indeterminate /> Some labels
+            <Checkbox indeterminate /> Some tags
           </label>
           <RadioGroup defaultValue="comfortable">
             <label className="flex items-center gap-2">
@@ -427,20 +426,20 @@ function ControlsSection() {
           </RadioGroup>
         </div>
         <div className="flex flex-col gap-3">
-          <TextField placeholder="Title" defaultValue="Fix the footer links" />
+          <TextField placeholder="Title" defaultValue="Trip to Lisbon" />
           <SearchField placeholder="Search" />
           <TextArea placeholder="Notes" rows={3} />
           <div className="flex items-center gap-3">
             <span className="text-callout text-secondary-label">View</span>
-            <PopupButton items={FRUITS} defaultValue="kanban">
+            <PopupButton items={VIEWS} defaultValue="icons">
               <PopupButtonTrigger>
                 <PopupButtonValue />
               </PopupButtonTrigger>
               <PopupButtonContent>
-                <PopupButtonItem value="kanban">Kanban</PopupButtonItem>
+                <PopupButtonItem value="icons">Icons</PopupButtonItem>
                 <PopupButtonItem value="list">List</PopupButtonItem>
                 <PopupButtonSeparator />
-                <PopupButtonItem value="timeline">Timeline</PopupButtonItem>
+                <PopupButtonItem value="gallery">Gallery</PopupButtonItem>
               </PopupButtonContent>
             </PopupButton>
           </div>
@@ -469,11 +468,11 @@ function MenusSection() {
           <MenuTrigger render={<Button />}>Display</MenuTrigger>
           <MenuContent>
             <MenuGroup>
-              <MenuLabel>Cards</MenuLabel>
+              <MenuLabel>Window</MenuLabel>
               <MenuCheckboxItem checked={showIds} onCheckedChange={setShowIds}>
-                Show IDs
+                Show Path Bar
               </MenuCheckboxItem>
-              <MenuCheckboxItem defaultChecked>Show labels</MenuCheckboxItem>
+              <MenuCheckboxItem defaultChecked>Show Status Bar</MenuCheckboxItem>
             </MenuGroup>
             <MenuSeparator />
             <MenuRadioGroup value={density} onValueChange={setDensity}>
@@ -533,9 +532,9 @@ function MenusSection() {
             <ContextMenuSub>
               <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>
               <ContextMenuSubContent>
-                <ContextMenuItem>Backlog</ContextMenuItem>
-                <ContextMenuItem>In Progress</ContextMenuItem>
-                <ContextMenuItem>Done</ContextMenuItem>
+                <ContextMenuItem>Inbox</ContextMenuItem>
+                <ContextMenuItem>Documents</ContextMenuItem>
+                <ContextMenuItem>Archive</ContextMenuItem>
               </ContextMenuSubContent>
             </ContextMenuSub>
             <ContextMenuSeparator />
@@ -556,18 +555,18 @@ function OverlaysSection() {
     >
       <Stage>
         <Sheet>
-          <SheetTrigger render={<Button />}>New Work Item…</SheetTrigger>
+          <SheetTrigger render={<Button />}>New Document…</SheetTrigger>
           <SheetContent>
             <SheetHeader>
-              <SheetTitle>New Work Item</SheetTitle>
-              <SheetDescription>It goes to the top of Backlog.</SheetDescription>
+              <SheetTitle>New Document</SheetTitle>
+              <SheetDescription>It’s saved to Documents.</SheetDescription>
             </SheetHeader>
             <SheetBody className="flex flex-col gap-3">
               <TextField size="large" placeholder="Title" autoFocus />
-              <TextArea placeholder="Notes (Markdown)" rows={4} />
+              <TextArea placeholder="Notes" rows={4} />
               <div className="flex flex-wrap gap-1.5">
-                <Chip dot="var(--system-red)">Bug</Chip>
-                <Chip dot="var(--system-purple)">Design</Chip>
+                <Chip dot="var(--system-red)">Draft</Chip>
+                <Chip dot="var(--system-purple)">Shared</Chip>
                 <Chip>
                   <CalendarBlankIcon /> Dec 12
                 </Chip>
@@ -581,13 +580,13 @@ function OverlaysSection() {
         </Sheet>
 
         <Alert>
-          <AlertTrigger render={<Button variant="destructive" />}>Delete Project…</AlertTrigger>
+          <AlertTrigger render={<Button variant="destructive" />}>Delete Folder…</AlertTrigger>
           <AlertContent>
             <AlertIcon>
               <WarningIcon weight="fill" className="text-system-yellow" />
             </AlertIcon>
-            <AlertTitle>Delete “OpenBoard”?</AlertTitle>
-            <AlertDescription>Its 48 work items and their history are deleted too. You can’t undo this.</AlertDescription>
+            <AlertTitle>Delete “Trip Plans”?</AlertTitle>
+            <AlertDescription>The folder and its 12 documents are deleted. You can’t undo this.</AlertDescription>
             <AlertActions>
               <AlertClose render={<Button variant="prominent" className="bg-system-red" />}>Delete</AlertClose>
               <AlertClose render={<Button />}>Cancel</AlertClose>
@@ -601,8 +600,8 @@ function OverlaysSection() {
           </PopoverTrigger>
           <PopoverContent className="flex flex-col gap-3">
             <div>
-              <PopoverTitle>Project theme</PopoverTitle>
-              <PopoverDescription>Up to three colours, blended over the window.</PopoverDescription>
+              <PopoverTitle>Colour</PopoverTitle>
+              <PopoverDescription>A tint for this window.</PopoverDescription>
             </div>
             <div className="flex gap-2">
               {["var(--system-indigo)", "var(--system-pink)", "var(--system-orange)", "var(--system-teal)"].map(
@@ -616,7 +615,7 @@ function OverlaysSection() {
               )}
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-callout text-secondary-label">Grain</span>
+              <span className="text-callout text-secondary-label">Intensity</span>
               <Slider defaultValue={30} />
             </div>
           </PopoverContent>
@@ -661,20 +660,20 @@ function SettingsSection() {
               </PopupButtonContent>
             </PopupButton>
           </FormRow>
-          <FormRow label="Glass cards">
-            <Toggle size="small" defaultChecked />
+          <FormRow label="Reduce transparency">
+            <Toggle size="small" />
           </FormRow>
-          <FormRow label="Page frame">
+          <FormRow label="Text size">
             <div className="w-40">
               <Slider defaultValue={60} />
             </div>
           </FormRow>
         </FormSection>
-        <FormSection title="Data" footer="A JSON copy of every project is kept each day for the last two weeks.">
-          <FormRow label="Daily backup">
+        <FormSection title="Backups" footer="A copy is kept each day for the last two weeks.">
+          <FormRow label="Back up daily">
             <Toggle size="small" defaultChecked />
           </FormRow>
-          <FormRow label="Export everything">
+          <FormRow label="Export all documents">
             <Button size="small">Export…</Button>
           </FormRow>
         </FormSection>
@@ -692,12 +691,12 @@ function ContentSection() {
     >
       <Stage className="flex-col items-stretch">
         <div className="flex flex-wrap items-center gap-1.5">
-          <Chip dot="var(--system-red)">Bug</Chip>
-          <Chip dot="var(--system-green)">Launch</Chip>
+          <Chip dot="var(--system-red)">Draft</Chip>
+          <Chip dot="var(--system-green)">Done</Chip>
           <Chip>
             <CalendarBlankIcon /> Tomorrow
           </Chip>
-          <Chip className="text-system-orange">WEB-12</Chip>
+          <Chip className="text-system-orange">v1.2</Chip>
           <Badge>4</Badge>
           <Badge className="bg-tint text-tint-foreground">New</Badge>
         </div>
@@ -724,11 +723,11 @@ function EmptySection() {
       <Glass material="solid" className="overflow-hidden">
         <ContentUnavailable
           icon={<TrayIcon weight="regular" />}
-          title="No Work Items"
-          description="Items you add to this project show up here."
+          title="No Documents"
+          description="Documents you create show up here."
           actions={
             <Button variant="prominent" size="small">
-              <PlusIcon weight="bold" /> New Item
+              <PlusIcon weight="bold" /> New Document
             </Button>
           }
         />
